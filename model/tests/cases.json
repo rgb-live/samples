@@ -1,0 +1,16 @@
+[
+  {
+    "image": "traffic-10s.jpg",
+    "params": {
+      "vocabulary": "room-dfine",
+      "classes": [
+        "car"
+      ]
+    },
+    "expect": {
+      "min_count": {
+        "car": 3
+      }
+    }
+  }
+]
