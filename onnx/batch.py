@@ -1,30 +1,13 @@
 # Run it from samples/onnx, after the deploy:  python batch.py
-# Run the deployed model room-onnx over a stored video and print what it finds in each frame.
-# Needs: python -m pip install --only-binary=:all: --find-links https://pkg.rgb.live/ "rgb-live>=0.1.8", then rgb login.
-import collections
-import json
-import pathlib
-
 import rgb
 
-VIDEO = pathlib.Path(__file__).parent.parent / "videos" / "traffic.mp4"   # 20 s of road traffic, in this repository
+rgb.upload("../videos/traffic.mp4", "rgb://demo/traffic.mp4")   # a batch job reads files on the platform
 
-# A batch job reads files on the platform, so upload the video first
-rgb.upload(str(VIDEO), "rgb://demo/traffic.mp4")
-
-# Over the stored video: one JSON line per frame processed
-job = rgb.batch("rgb://demo/traffic.mp4", task="detect", model="room-onnx", rate_hz=2,
+# Over the stored video: one JSON line per frame
+job = rgb.batch("rgb://demo/traffic.mp4", task="detect", model="room-onnx",
                 params={"vocabulary": "room-onnx", "classes": ["person", "car"]},
-                out="rgb://demo/room-onnx.jsonl", on_error=lambda e: print("error:", e.code, e.message))
-state = job.wait()                                   # completed, failed or cancelled
-print("job", job["id"], state, job["frames_done"], "frames")
+                out="rgb://demo/room-onnx.jsonl")
+print(job.wait())
 
-if state == "completed":
-    rgb.download("rgb://demo/room-onnx.jsonl", "room-onnx.jsonl")
-    with open("room-onnx.jsonl") as results:
-        for line in results:
-            result = json.loads(line)
-            labels = collections.Counter(o["label"] for o in result["objects"])
-            print(f"{result['frame_ts'] / 1e6:6.1f} s  {dict(labels)}")
-    rgb.rm("rgb://demo/room-onnx.jsonl")
-rgb.rm("rgb://demo/traffic.mp4")
+rgb.download("rgb://demo/room-onnx.jsonl", "room-onnx.jsonl")
+print("results are in room-onnx.jsonl")

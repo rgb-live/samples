@@ -43,11 +43,11 @@ Each folder has two programs that run what you deployed, by its name, on the sam
 
 ```sh
 cd samples/onnx
-python live.py     # on a live stream: publishes the video on a loop and prints what the model finds, for 20 seconds
-python batch.py    # over a stored video: uploads it, runs one job, prints what the model finds in each frame
+python live.py     # on a live stream: publishes the video on a loop and prints each result, for 20 seconds
+python batch.py    # over a stored video: uploads it, runs one job, saves the results beside you
 ```
 
-`live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline. Each is about thirty lines: read it to see how a deployed model is used by name.
+`live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline. Each is about a dozen lines: read it to see how a deployed model is used by name.
 
 ## The samples
 
