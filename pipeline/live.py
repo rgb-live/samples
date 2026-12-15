@@ -1,6 +1,5 @@
 # Run it from samples/pipeline, after the deploy:  python live.py
 import time
-
 import rgb
 
 session = rgb.Session("samples")
