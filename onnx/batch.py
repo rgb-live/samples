@@ -1,10 +1,8 @@
 # Run it from samples/onnx, after the deploy:  python batch.py
 import rgb
 
-rgb.upload("../videos/traffic.mp4", "rgb://demo/traffic.mp4")   # a batch job reads files on the platform
-
-# Over the stored video: one JSON line per frame
-job = rgb.batch("rgb://demo/traffic.mp4", task="detect", model="room-onnx",
+# Over a stored video, one of RGB's public samples: one JSON line per frame
+job = rgb.batch("samples://rush_hour_1080p25_20s.mp4", task="detect", model="room-onnx",
                 params={"vocabulary": "room-onnx", "classes": ["person", "car"]},
                 out="rgb://demo/room-onnx.jsonl")
 print(job.wait())

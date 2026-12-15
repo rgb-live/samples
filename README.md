@@ -13,7 +13,7 @@ Three things you can deploy to RGB Live's Inference Cloud, each in a folder of i
 Python 3.10 or newer, and an RGB Live account.
 
 ```sh
-python -m pip install --only-binary=:all: --find-links https://pkg.rgb.live/ "rgb-live>=0.1.8"
+python -m pip install --only-binary=:all: --find-links https://pkg.rgb.live/ "rgb-live>=0.1.12"
 rgb login
 ```
 
@@ -39,12 +39,12 @@ What you deploy runs on a machine held for your organization alone, and is bille
 
 ## Use what you deployed
 
-Each folder has two programs that run what you deployed, by its name, on the sample video in [`videos/`](videos/). Run them as they are:
+Each folder has two programs that run what you deployed, by its name, on a sample video. Run them as they are:
 
 ```sh
 cd samples/onnx
 python live.py     # on a live stream: publishes the video on a loop and prints each result, for 20 seconds
-python batch.py    # over a stored video: uploads it, runs one job, saves the results beside you
+python batch.py    # over a stored video, one of RGB's public samples: runs one job, saves the results beside you
 ```
 
 `live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline. Each is about a dozen lines: read it to see how a deployed model is used by name.
