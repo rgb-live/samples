@@ -39,26 +39,15 @@ What you deploy runs on a machine held for your organization alone, and is bille
 
 ## Use what you deployed
 
-By its name, like any built-in model or task:
+Each folder has two programs that run what you deployed, by its name, on the sample video in [`videos/`](videos/). Run them as they are:
 
-```python
-import rgb
-
-session = rgb.Session("my-session")
-
-# On every frame of a live stream
-session.watch("camera", task="detect", model="room-onnx", name="room-onnx-out",
-              params={"vocabulary": "room-onnx", "classes": ["person", "car"]})
-session.subscribe("room-onnx-out", on_message=print)
-
-# Over a stored video: one JSON line per frame
-job = rgb.batch("rgb://video.mp4", task="detect", model="room-onnx",
-                params={"vocabulary": "room-onnx", "classes": ["person", "car"]},
-                out="rgb://room-onnx.jsonl")
-job.wait()
+```sh
+cd samples/onnx
+python live.py     # on a live stream: publishes the video on a loop and prints what the model finds, for 20 seconds
+python batch.py    # over a stored video: uploads it, runs one job, prints what the model finds in each frame
 ```
 
-For the pipeline, name the task and give no model: `task="plates"`.
+`live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline. Each is about thirty lines: read it to see how a deployed model is used by name.
 
 ## The samples
 
@@ -71,4 +60,4 @@ For the pipeline, name the task and give no model: `task="plates"`.
 The code in this repository is licensed under [Apache-2.0](LICENSE).
 
 - The weights in `onnx/` and `model/` are D-FINE nano, from Hugging Face [`ustc-community/dfine-nano-coco`](https://huggingface.co/ustc-community/dfine-nano-coco) (Apache-2.0). The ONNX file is an export of those weights.
-- The test image `traffic-10s.jpg` is a frame of "Rush hour" by Taurus Media Technik, from the [Xiph.org test media collection](https://media.xiph.org/video/derf/), whose notes for the sequence say: "Restrictions of use: No restrictions".
+- The videos in `videos/` and the test image `traffic-10s.jpg` are from "Rush hour" by Taurus Media Technik, from the [Xiph.org test media collection](https://media.xiph.org/video/derf/), whose notes for the sequence say: "Restrictions of use: No restrictions".
