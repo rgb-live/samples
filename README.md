@@ -53,7 +53,7 @@ python batch.py    # over a stored video, one of RGB's public samples: runs one 
 
 - **`onnx/`** `room-detector.onnx` is D-FINE nano trained on COCO, exported to ONNX at 640 x 640. `room-onnx.yaml` says what the file cannot: its class names, colour order, resizing and scaling. `tests/` holds one image and the cars the model finds in it; the platform runs it when the model first loads. For an ONNX file of your own, run `rgb models deploy your-model.onnx`: a guided command asks the same questions and writes the definition for you. Guide: [Deploy an ONNX file](https://docs.rgb.live/models/deploy-onnx/).
 - **`model/`** The same network as a `model.py`: a class that loads the weights, moves them to the GPU, and turns a frame into a result, with its own preprocessing and postprocessing. Guide: [Deploy a model.py](https://docs.rgb.live/models/deploy-python/).
-- **`pipeline/`** `plates.py` runs `detect` for cars, trucks and buses, stops when there are none, and otherwise runs `read` inside each vehicle's box. Guide: [Run a custom inference pipeline](https://docs.rgb.live/guides/custom-pipeline/).
+- **`pipeline/`** `plates.py` runs `detect` for cars, trucks and buses with tracking, runs `read` inside each vehicle's box, and remembers the fullest plate read for each vehicle from frame to frame. With no vehicle in view, `read` is not run. Guide: [Run a custom inference pipeline](https://docs.rgb.live/guides/custom-pipeline/).
 
 ## Sources and licence
 

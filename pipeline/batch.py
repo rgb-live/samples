@@ -1,4 +1,5 @@
 # Run it from samples/pipeline, after the deploy:  python batch.py
+import json
 import rgb
 
 # Over a stored video, one of RGB's public samples: one JSON line per frame
@@ -8,4 +9,5 @@ job = rgb.batch("samples://rush_hour_1080p25_20s.mp4", task="plates", rate_hz=5,
 print(job.wait())
 
 rgb.download("rgb://demo/plates.jsonl", "plates.jsonl")
-print("results are in plates.jsonl")
+*_, last = open("plates.jsonl")
+print("plates read:", json.loads(last)["plates"])
