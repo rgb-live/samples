@@ -8,6 +8,7 @@ def clean(text):                                  # keep letters and digits
 
 @rgb.task(
     name="plates",
+    uses=["rfdetr-seg-nano", "ppocr-v6"],         # the models it calls
     params={"type": "object",
             "properties": {"min_confidence": {"type": "number"}}},
     output={"type": "object", "required": ["vehicles", "plates"],
