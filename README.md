@@ -2,7 +2,7 @@
 
 ## Start here: one question about one picture
 
-[`quickstart/`](quickstart/) asks a vision-language model a yes-or-no question about `frame.jpg`. Nothing to deploy.
+[`quickstart/`](quickstart/) asks a vision-language model a yes-or-no question about `frame.jpg`, a street full of traffic. Nothing to deploy.
 
 ```sh
 git clone https://github.com/rgb-live/samples
