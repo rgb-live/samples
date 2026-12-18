@@ -1,7 +1,7 @@
 import json
 import rgb
 
-VIDEO = "https://raw.githubusercontent.com/rgb-live/samples/main/videos/traffic-live.mp4"   # any MP4 at an https address
+VIDEO = "https://pkg.rgb.live/samples/rush_hour_1080p25_20s.mp4"   # any MP4 at an https address
 
 job = rgb.batch(VIDEO, "detect", {"classes": ["car"], "track": True}, out="rgb://demo/cars.jsonl")
 print(job.wait(), job["frames_done"], "frames")
