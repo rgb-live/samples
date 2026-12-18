@@ -1,5 +1,19 @@
 # RGB Live samples
 
+## Start here: one question about one picture
+
+[`quickstart/`](quickstart/) asks a vision-language model a yes-or-no question about `frame.jpg`. Nothing to deploy.
+
+```sh
+git clone https://github.com/rgb-live/samples
+cd samples/quickstart
+python query.py
+```
+
+It needs the `rgb-live` package and `rgb login`, once: see [the quickstart](https://docs.rgb.live/get-started/quickstart/).
+
+## Deploy your own
+
 Three things you can deploy to RGB Live's Inference Cloud, each in a folder of its own. Clone once, pick a folder, run one command.
 
 | Folder | What it is | Deploy it with |
