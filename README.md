@@ -45,7 +45,7 @@ Three things you can deploy to RGB Live's Inference Cloud, each in a folder of i
 Python 3.10 or newer, and an RGB Live account.
 
 ```sh
-python -m pip install --only-binary=:all: --find-links https://pkg.rgb.live/ "rgb-live>=0.1.12"
+python -m pip install --only-binary=:all: --find-links https://pkg.rgb.live/ "rgb-live>=0.2.2"
 rgb login
 ```
 
