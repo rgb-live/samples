@@ -12,6 +12,15 @@ python query.py
 
 It needs the `rgb-live` package and `rgb login`, once: see [the quickstart](https://docs.rgb.live/get-started/quickstart/).
 
+## A model over a stored video
+
+[`archive/`](archive/) tracks every car in a video at a web address and saves their boxes, one line per frame. Nothing to deploy.
+
+```sh
+cd samples/archive
+python track.py
+```
+
 ## Deploy your own
 
 Three things you can deploy to RGB Live's Inference Cloud, each in a folder of its own. Clone once, pick a folder, run one command.
