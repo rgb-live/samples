@@ -12,6 +12,15 @@ python query.py
 
 It needs the `rgb-live` package and `rgb login`, once: see [the quickstart](https://docs.rgb.live/get-started/quickstart/).
 
+## A question about your own live video
+
+[`livestream/`](livestream/) asks a vision-language model what it sees on a live stream. Publish your webcam first, from [the example's page](https://docs.rgb.live/examples/query-a-livestream/).
+
+```sh
+cd samples/livestream
+python ask.py
+```
+
 ## A model over a stored video
 
 [`archive/`](archive/) tracks every car in a video at a web address and saves their boxes, one line per frame. Nothing to deploy.
