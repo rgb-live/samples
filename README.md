@@ -76,10 +76,11 @@ Each folder has two programs that run what you deployed, by its name, on a sampl
 ```sh
 cd samples/onnx
 python live.py     # on a live stream: publishes the video on a loop and prints each result, for 20 seconds
-python batch.py    # over a stored video, one of RGB's public samples: runs one job, saves the results beside you
+python batch.py    # over a stored video, here one at a web address: runs one job, saves the results beside you
+python request.py  # on one picture, as a single HTTP request: prints the result
 ```
 
-`live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline. Each is about a dozen lines: read it to see how a deployed model is used by name.
+`live.py` and `batch.py` in `model/` and `pipeline/` do the same for the model and the pipeline, and `request.py` in `model/` for the model. Each is about a dozen lines: read it to see how a deployed model is used by name.
 
 ## The samples
 
