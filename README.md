@@ -21,6 +21,15 @@ cd samples/livestream
 python ask.py
 ```
 
+## A rule checked on a live stream
+
+[`events/`](events/) publishes a sample video as a live stream and says when a person raises both hands, and when they lower them. Nothing to deploy.
+
+```sh
+cd samples/events
+python watch.py
+```
+
 ## A model over a stored video
 
 [`archive/`](archive/) tracks every car in a video at a web address and saves their boxes, one line per frame. Nothing to deploy.
